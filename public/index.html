@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A premium web scraping tool to fetch, view, and save content offline." />
+  <title>Offline Web Scraper</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Offline Library</h2>
+      </div>
+      <div class="sidebar-content" id="offline-list">
+      </div>
+    </aside>
+
+    <main class="main-content">
+      
+      <header class="top-nav">
+        <h1>Web Scraper Hub</h1>
+        <p class="subtitle">Search, Download, and Read Offline</p>
+      </header>
+
+      <section class="card search-section">
+        <form id="search-form" class="search-form">
+          <input 
+            type="text" 
+            id="keyword-input" 
+            placeholder="Enter a keyword (e.g. 'news', 'tech', 'test')" 
+            autocomplete="off" 
+            required
+          />
+          <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+      </section>
+
+      <div id="connection-status" class="status-badge disconnected">Disconnected</div>
+
+      <section id="urls-section" class="card urls-section hidden">
+        <h3>Available URLs</h3>
+        <ul id="url-list" class="url-list">
+        </ul>
+      </section>
+
+      <section id="progress-section" class="card progress-section hidden">
+        <h3>Downloading...</h3>
+        <div class="progress-info">
+          <span id="progress-text">0 bytes / ?</span>
+        </div>
+        <div class="progress-bar-container">
+          <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+        </div>
+      </section>
+
+      <section id="content-viewer-section" class="card content-viewer-section hidden">
+        <div class="viewer-header">
+          <h3 id="viewer-title">Content Viewer</h3>
+          <button id="close-viewer-btn" class="btn btn-secondary btn-sm">Close</button>
+        </div>
+        <div class="viewer-body">
+          <iframe id="content-frame" class="content-frame" sandbox="allow-same-origin allow-scripts"></iframe>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
